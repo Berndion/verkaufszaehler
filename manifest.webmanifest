@@ -1,14 +1,14 @@
 {
   "id": "./",
-  "name": "Verkaufszähler",
-  "short_name": "Verkaufszähler",
-  "description": "Noch nicht freigegebene Produktivversion",
+  "name": "Verkaufszähler Test",
+  "short_name": "Verkaufszähler Test",
+  "description": "Testversion des lokalen Verkaufszählers",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "lang": "de",
   "background_color": "#ffffff",
-  "theme_color": "#237a5b",
+  "theme_color": "#c2410c",
   "icons": [
     {
       "src": "./icons/icon-192.png",
