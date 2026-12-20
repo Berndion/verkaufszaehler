@@ -1,21 +1,22 @@
 {
   "protocol": 1,
-  "version": "0.6.1",
+  "version": "1.0",
   "schema": 35,
   "changes": [
-    "Eigene, eindeutige App-Kennung für die Produktivversion; parallele Installation von Test- und Produktiv-App.",
-    "Keine Änderung der Verkaufsfunktionen oder des Geschäftsdatenformats."
+    "Erste reguläre Programmversion des Verkaufszählers.",
+    "Getrennte Test- und Produktivumgebung, Online-Bedienungsanleitung und geprüfte Offline-, Sicherungs- und Update-Funktionen.",
+    "Keine Änderung gegenüber den getesteten Verkaufsfunktionen und dem Geschäftsdatenformat von V0.6.1."
   ],
   "assets": [
     {
       "path": "index.html",
-      "bytes": 213668,
-      "sha256": "1d8792de8d0ca62010e23b27de9688665d2e4953a975709f953968823fcebb27"
+      "bytes": 213650,
+      "sha256": "29044b3d8acd419d35f7e37ba009e290352bf59a5855178992aaa0b616e9a864"
     },
     {
       "path": "pwa.js",
-      "bytes": 10936,
-      "sha256": "d6f8a276a63a44709eeb46202a792653172384248bba87dffde0753490dea373"
+      "bytes": 10934,
+      "sha256": "c4ce437ed5b9288ddd12395058d872edafe5f083bf265a66a407b71b25b25dad"
     }
   ]
 }
