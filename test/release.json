@@ -1,22 +1,21 @@
 {
   "protocol": 1,
-  "version": "0.5",
+  "version": "0.5.1",
   "schema": 35,
   "changes": [
-    "Kontrollierte Update-Suche und manuelle Installation.",
-    "Lokale Rückfallversion und unabhängige Wiederherstellungsseite.",
-    "Veranstaltungen und Geschäftsdaten werden beim Versionswechsel geschützt."
+    "Testversion zur Überprüfung des kontrollierten Versionswechsels.",
+    "Keine Änderung der Verkaufsfunktionen oder des Datenformats."
   ],
   "assets": [
     {
       "path": "index.html",
-      "bytes": 212549,
-      "sha256": "4fe94ee5cf66e41d84d57db539d50601f833795d1ea1399c3b5a16c5a2b8c267"
+      "bytes": 212565,
+      "sha256": "c7ed3eb954278543ac884a32a3264683ba4efe52f84b0c2d8fe97574c24889a9"
     },
     {
       "path": "pwa.js",
-      "bytes": 10934,
-      "sha256": "9f43f6a005101855378f793295dee7f2ba12cd3ec7b211fec173864fea90c86a"
+      "bytes": 10936,
+      "sha256": "f7fae17c1501093e3e8803896240636a23a43f7bbd9eef1131a2f094c26edfdc"
     }
   ]
 }
