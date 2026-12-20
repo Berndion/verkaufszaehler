@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#237a5b">
+<meta name="description" content="Kurzanleitung zum Verkaufszähler für Märkte.">
+<title>Bedienungsanleitung – Verkaufszähler</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f5;--paper:#fff;--text:#182b24;--muted:#52665e;--accent:#176647;--line:#d8e2dc}
+@media(prefers-color-scheme:dark){:root{--bg:#111c17;--paper:#1d2b24;--text:#e8f4ec;--muted:#c0d0c6;--accent:#91ddb4;--line:#42564a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.6 system-ui,sans-serif}
+main{width:min(760px,100%);margin:0 auto;padding:24px 16px 48px}header{margin-bottom:20px}h1{font-size:clamp(1.7rem,5vw,2.25rem);line-height:1.2;margin:0 0 8px}h2{font-size:1.19rem;line-height:1.35;margin:0 0 8px}p{margin:8px 0}.intro{color:var(--muted)}
+nav,section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}nav ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:5px 16px;list-style:none;padding:0;margin:0}a{color:var(--accent);font-weight:600;overflow-wrap:anywhere}nav a{display:block;padding:7px 0}
+ol,ul{padding-left:22px;margin:9px 0}li{margin:6px 0}strong{font-weight:700}.note{border-left:3px solid var(--accent);padding-left:12px;color:var(--muted);margin:12px 0 0}
+@media(max-width:400px){main{padding:18px 10px 32px}nav,section{padding:14px}}
+</style>
+</head>
+<body><main>
+<header><h1>Bedienungsanleitung</h1><p class="intro">Verkaufszähler – Artikelverkäufe auf Märkten erfassen und auswerten.</p></header>
+<nav aria-label="Inhalt"><ul>
+<li><a href="#installation">Installation &amp; Einrichtung</a></li><li><a href="#artikel">Artikel &amp; Märkte</a></li><li><a href="#termine">Veranstaltungen</a></li><li><a href="#verkauf">Verkäufe erfassen</a></li><li><a href="#abschluss">Abschluss &amp; Historie</a></li><li><a href="#sicherung">Datensicherung</a></li><li><a href="#updates">Updates &amp; Offline-Nutzung</a></li>
+</ul></nav>
+<section id="installation"><h2>Installation &amp; Einrichtung</h2>
+<ol><li>Öffne die Adresse des Verkaufszählers in Chrome auf Android. Wähle im Browsermenü den Eintrag zum Installieren der App beziehungsweise zum Hinzufügen zum Startbildschirm.</li><li>Öffne die installierte App. Wähle <strong>Neu beginnen</strong> oder <strong>Daten übernehmen</strong>, wenn du eine bisherige Sicherung hast.</li><li>Prüfe unter <strong>Mehr → Über die App</strong>, ob die App offline bereit ist.</li></ol>
+<p class="note">Eine vorhandene vollständige JSON-Sicherung aus der HTML-Version lässt sich übernehmen. Test- und Produktiv-App speichern getrennt, Daten werden nicht automatisch synchronisiert.</p></section>
+<section id="artikel"><h2>Artikel &amp; Märkte</h2>
+<ul><li>Unter <strong>Mehr → Artikelverwaltung</strong> legst du Artikel mit Namen, Preis und optionaler Gruppe an. Artikelnummern helfen bei der Suche. Im Sortiermodus kannst du Artikel verschieben.</li><li>Artikel können archiviert werden, damit ihre historischen Verkaufsdaten erhalten bleiben. Artikellisten können als CSV importiert und exportiert werden.</li><li>Unter <strong>Märkte</strong> legst du wiederkehrende Veranstaltungsorte mit Standard-Standgebühr an.</li></ul></section>
+<section id="termine"><h2>Veranstaltungen</h2>
+<ol><li>Lege unter <strong>Termine</strong> eine Veranstaltung an. Wähle den Markt, einen optionalen Veranstaltungsnamen sowie Start- und Enddatum.</li><li>Prüfe die Standgebühr. Sie gilt einmalig für die gesamte Veranstaltung, auch wenn sie mehrere Tage dauert.</li><li>Starte den vorgesehenen Verkaufstag. Es kann nur ein Verkaufstag gleichzeitig aktiv sein.</li></ol></section>
+<section id="verkauf"><h2>Verkäufe erfassen</h2>
+<ul><li>Unter <strong>Verkäufe</strong> erhöhst oder verringerst du die Menge mit Plus und Minus. Durch Antippen der Stückzahl kannst du die Gesamtmenge direkt ändern.</li><li>Der Artikelpreis lässt sich für den jeweiligen Verkaufstag anpassen. Die Standardpreise und frühere Verkäufe bleiben erhalten.</li><li>Nutze <strong>Rückgängig</strong>, um die letzte erfasste Änderung zurückzunehmen. Gruppen und Suchfeld helfen dir, Artikel schnell zu finden.</li></ul></section>
+<section id="abschluss"><h2>Abschluss &amp; Historie</h2>
+<ul><li>Schließe jeden Verkaufstag bewusst ab. Bei mehrtägigen Märkten startest du den nächsten Tag manuell.</li><li>Wenn alle Tage beendet sind, schließe die gesamte Veranstaltung unter <strong>Termine</strong> ab. Bei eintägigen Märkten erfolgt der Abschluss gemeinsam.</li><li>Unter <strong>Historie</strong> kannst du frühere Veranstaltungen nach Veranstaltungsort aufklappen, Umsätze ansehen und Korrekturen vornehmen.</li></ul></section>
+<section id="sicherung"><h2>Datensicherung</h2>
+<p>Exportiere unter <strong>Mehr → Sicherung &amp; Übertragung</strong> regelmäßig eine vollständige JSON-Sicherung. Bewahre sie außerhalb der App auf, beispielsweise auf deinem PC. Prüfe, dass die Datei tatsächlich gespeichert wurde.</p>
+<p>Über die Datenübertragung können auch einzelne Datenbestände übernommen werden. Bei einem Import zeigt die App vorab an, welche Daten sich ändern; vor dem Ersetzen vorhandener Daten kann eine geprüfte Sicherheitskopie erforderlich sein.</p>
+<p class="note">Deine Geschäftsdaten liegen lokal auf dem Gerät. Das Löschen von Website-Daten kann sie entfernen. Eine CSV-Auswertung ersetzt keine vollständige JSON-Sicherung.</p></section>
+<section id="updates"><h2>Updates &amp; Offline-Nutzung</h2>
+<ul><li>Die App sucht außerhalb begonnener Veranstaltungen nach neuen Programmversionen. Du kannst unter <strong>Mehr → Über die App</strong> auch manuell suchen.</li><li>Ein vollständig heruntergeladenes Update wird erst nach deiner Bestätigung installiert. Du kannst es verschieben. Auch eine bereits heruntergeladene Version kann offline installiert werden.</li><li>Bei Bedarf kannst du dort eine vorherige kompatible Programmversion wiederherstellen, sobald eine verfügbar ist. Geschäftsdaten werden dabei nicht zurückgesetzt.</li><li>Nach der erstmaligen Offline-Bereitschaft kannst du ohne Internet verkaufen. Für diese Online-Anleitung ist eine Verbindung erforderlich.</li></ul></section>
+</main></body></html>

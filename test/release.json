@@ -1,21 +1,21 @@
 {
   "protocol": 1,
-  "version": "0.5.1",
+  "version": "0.6.1",
   "schema": 35,
   "changes": [
-    "Testversion zur Überprüfung des kontrollierten Versionswechsels.",
-    "Keine Änderung der Verkaufsfunktionen oder des Datenformats."
+    "Eigene, eindeutige App-Kennung für die Produktivversion; parallele Installation von Test- und Produktiv-App.",
+    "Keine Änderung der Verkaufsfunktionen oder des Geschäftsdatenformats."
   ],
   "assets": [
     {
       "path": "index.html",
-      "bytes": 212565,
-      "sha256": "c7ed3eb954278543ac884a32a3264683ba4efe52f84b0c2d8fe97574c24889a9"
+      "bytes": 213668,
+      "sha256": "1d8792de8d0ca62010e23b27de9688665d2e4953a975709f953968823fcebb27"
     },
     {
       "path": "pwa.js",
       "bytes": 10936,
-      "sha256": "f7fae17c1501093e3e8803896240636a23a43f7bbd9eef1131a2f094c26edfdc"
+      "sha256": "d6f8a276a63a44709eeb46202a792653172384248bba87dffde0753490dea373"
     }
   ]
 }
