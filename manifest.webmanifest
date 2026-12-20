@@ -1,14 +1,14 @@
 {
-  "id": "./",
-  "name": "Verkaufszähler Test",
-  "short_name": "Verkaufszähler Test",
-  "description": "Testversion des lokalen Verkaufszählers",
+  "id": "/verkaufszaehler-produktiv",
+  "name": "Verkaufszähler",
+  "short_name": "Verkaufszähler",
+  "description": "Verkäufe auf Märkten einfach und offline erfassen.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "lang": "de",
   "background_color": "#ffffff",
-  "theme_color": "#c2410c",
+  "theme_color": "#237a5b",
   "icons": [
     {
       "src": "./icons/icon-192.png",

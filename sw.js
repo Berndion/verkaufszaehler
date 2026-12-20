@@ -1,16 +1,21 @@
 'use strict';
 // Stable update router, protocol 1. Do not change this file for ordinary app releases.
 // The active service worker is independent of the approved application version.
-const PROTOCOL=1, SCHEMA=35, DB='verkaufszaehler-pwa-test', STORE='data', STATE_KEY='state';
+const PROTOCOL=1, SCHEMA=35, DB='verkaufszaehler-pwa-produktiv', STORE='data', STATE_KEY='state';
 const SCOPE=new URL(self.registration.scope);
 const CONTROL_KEY='pwa-managed-control:'+SCOPE.pathname;
-const PREFIX='verkaufszaehler-pwa-test-managed:'+encodeURIComponent(SCOPE.pathname)+':';
-const STABLE=PREFIX+'router-1';
+const PREFIX='verkaufszaehler-pwa-produktiv-managed:'+encodeURIComponent(SCOPE.pathname)+':';
+// Router cache revision 2: refresh product manifest with separate PWA id.
+const STABLE=PREFIX+'router-3';
 const STABLE_FILES=['index.html','boot.js','recovery.html','recovery.js','manifest.webmanifest','favicon.ico','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png'];
 const APP_FILES=['index.html','pwa.js'];
 const versionRE=/^(?:0|[1-9]\d{0,5})\.(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5}))?$/;
 let checking=null,switching=false;
-function validScope(){return SCOPE.pathname.endsWith('/test/')}
+function validScope(){
+ const local=['127.0.0.1','localhost','[::1]'].includes(SCOPE.hostname)&&!/(?:^|\/)(?:test|hilfe|versionen|releases|__managed)\//.test(SCOPE.pathname);
+ const hosted=SCOPE.protocol==='https:'&&SCOPE.hostname.endsWith('.github.io')&&SCOPE.pathname==='/verkaufszaehler/';
+ return local||hosted;
+}
 const href=p=>new URL(p,SCOPE).href;
 const cacheName=v=>PREFIX+'release:'+v;
 const assetKey=(v,p)=>href('__managed/'+v+'/'+p);
@@ -103,7 +108,7 @@ async function bootstrap(){
  });
 }
 self.addEventListener('install',event=>event.waitUntil((async()=>{
- if(!validScope())throw fail('scope','Ungültiger Testbereich.');
+ if(!validScope())throw fail('scope','Ungültige Adresse des Verkaufszählers.');
  const {control,state}=await transaction();
  if(!control?.current&&locked(state))throw fail('locked','V0.4-Veranstaltung zuerst abschließen.');
  const cache=await caches.open(STABLE);
@@ -112,10 +117,18 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  // No skipWaiting. Ordinary app updates do not alter this router at all.
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{if(validScope()){await bootstrap();await self.clients.claim()}})()));
-function inScope(url){try{const u=new URL(url);return u.origin===SCOPE.origin&&u.pathname.startsWith(SCOPE.pathname)}catch{return false}}
+function inScope(url){
+ try{const u=new URL(url);if(u.origin!==SCOPE.origin||!u.pathname.startsWith(SCOPE.pathname))return false;
+  const rel=u.pathname.slice(SCOPE.pathname.length);
+  return rel===''||STABLE_FILES.includes(rel)||rel==='release.json'||rel.startsWith('releases/')||rel.startsWith('__managed/');
+ }catch{return false}
+}
+function isAppClient(url){
+ try{const u=new URL(url);return u.origin===SCOPE.origin&&['','index.html','recovery.html'].includes(u.pathname.startsWith(SCOPE.pathname)?u.pathname.slice(SCOPE.pathname.length):null)}catch{return false}
+}
 async function otherClients(source){
  const all=await self.clients.matchAll({type:'window',includeUncontrolled:true});
- return all.filter(c=>c.id!==source.id&&inScope(c.url)).length;
+ return all.filter(c=>c.id!==source.id&&isAppClient(c.url)).length;
 }
 async function status(source){
  const {state,control}=await transaction();
@@ -180,7 +193,7 @@ async function switchRelease(mode,version,expected,source){
   // Only after pointer commit; cleanup errors are not an unsuccessful switch.
   try{await cleanReleases()}catch{}
   try{const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
-  for(const client of windows)if(inScope(client.url)&&client.id!==source.id)try{client.postMessage({type:'PROGRAM_VERSION_CHANGED',version:target.version})}catch{}}catch{}
+  for(const client of windows)if(isAppClient(client.url)&&client.id!==source.id)try{client.postMessage({type:'PROGRAM_VERSION_CHANGED',version:target.version})}catch{}}catch{}
   return {version:target.version};
  }finally{switching=false}
 }
@@ -189,7 +202,7 @@ function offlineResponse(message,statusCode=503){
 }
 async function stableResponse(path){
  const r=await(await caches.open(STABLE)).match(href(path));
- return r||offlineResponse('Wiederherstellungsdateien fehlen. Bitte Testversion online öffnen.');
+ return r||offlineResponse('Wiederherstellungsdateien fehlen. Bitte den Verkaufszähler online öffnen.');
 }
 async function appResponse(){
  const {control}=await transaction();const release=control?.current;
@@ -216,7 +229,7 @@ self.addEventListener('fetch',event=>{
  if(rel.startsWith('releases/')&&event.request.mode==='navigate'){event.respondWith(Response.redirect(href(''),302));return}
 });
 self.addEventListener('message',event=>{
- if(!validScope()||!event.source?.id||!inScope(event.source.url)||!event.ports?.[0])return;
+ if(!validScope()||!event.source?.id||!isAppClient(event.source.url)||!event.ports?.[0])return;
  const d=event.data||{},port=event.ports[0];
  event.waitUntil((async()=>{try{
   let result;

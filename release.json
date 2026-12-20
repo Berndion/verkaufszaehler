@@ -1,0 +1,22 @@
+{
+  "protocol": 1,
+  "version": "1.0",
+  "schema": 35,
+  "changes": [
+    "Erste reguläre Programmversion des Verkaufszählers.",
+    "Getrennte Test- und Produktivumgebung, Online-Bedienungsanleitung und geprüfte Offline-, Sicherungs- und Update-Funktionen.",
+    "Keine Änderung gegenüber den getesteten Verkaufsfunktionen und dem Geschäftsdatenformat von V0.6.1."
+  ],
+  "assets": [
+    {
+      "path": "index.html",
+      "bytes": 213553,
+      "sha256": "dbe6aa1a93456a52c77b1b246db01fdac324981374cf4bb3e4da2caef0b25d8a"
+    },
+    {
+      "path": "pwa.js",
+      "bytes": 10968,
+      "sha256": "943bef7597cf9e5f2673547064496fbd050fa88b83b2c0e0efd2c0429bd594ff"
+    }
+  ]
+}
