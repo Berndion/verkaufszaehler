@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verkaufszähler Test – V0.3</title><link rel="manifest" href="./manifest.webmanifest"><meta name="app-version" content="0.3"><link rel="icon" href="./favicon.ico" type="image/x-icon"><meta name="theme-color" content="#c2410c"><style>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verkaufszähler Test – V0.4</title><link rel="manifest" href="./manifest.webmanifest"><meta name="app-version" content="0.4"><link rel="icon" href="./favicon.ico" type="image/x-icon"><meta name="theme-color" content="#c2410c"><style>
 :root{font-family:system-ui,-apple-system,sans-serif;color:var(--text);background:var(--bg)}*{box-sizing:border-box}body{margin:0 auto;max-width:860px;padding:12px 12px 85px}h1{font-size:1.45rem;margin:12px 0}h2{font-size:1.12rem;margin:4px 0 14px}.muted,small{color:var(--muted)}.card,.product{background:var(--surface);border-radius:15px;padding:15px;margin:10px 0;box-shadow:0 1px 5px var(--shadow)}.product{display:flex;align-items:center;justify-content:space-between;gap:9px}.product-name{font-weight:700;overflow-wrap:anywhere}.controls,.flex,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{justify-content:space-between}.grow{flex:1;min-width:100px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.stat{background:var(--accent-tint);border-radius:12px;padding:12px}.stat strong{display:block;font-size:1.25rem}button{font:inherit;font-weight:650;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 13px;cursor:pointer}button:disabled{opacity:.38;cursor:not-allowed}.secondary{background:var(--secondary);color:var(--secondary-text)}.danger{background:var(--danger)}.warn{background:var(--warn-bg);color:var(--warn-text)}.qty{background:var(--subtle);color:var(--accent-text);min-width:45px;padding:12px 5px;font-size:1.2rem}.plus,.minus{font-size:1.4rem;min-width:47px;min-height:48px}.minus{background:var(--minus)}input,select{font:inherit;width:100%;padding:11px;border:1px solid var(--input-line);border-radius:9px;background:var(--surface);color:var(--text)}label{display:block;font-weight:650;margin:9px 0 5px}.hidden{display:none!important}.nav{position:fixed;bottom:0;left:0;right:0;background:var(--surface);box-shadow:0 -2px 10px #0002;display:flex;justify-content:center;padding:7px;z-index:5}.nav button{flex:1;max-width:210px;background:var(--surface);color:var(--nav-text);font-size:.83rem;padding:11px 3px}.nav button.active{background:var(--accent);color:#fff}.tag{display:inline-block;border-radius:99px;background:var(--secondary);padding:4px 10px;font-size:.78rem}.rowline{border-bottom:1px solid var(--line);padding:11px 0}.rowline:last-child{border:0}.right{text-align:right}.banner{background:var(--banner-bg);border-radius:10px;padding:12px;margin:10px 0;color:var(--banner-text)}.ok{background:var(--success-bg);color:var(--success)}.section-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.section-actions button{flex:1}.tiny{font-size:.8rem}.wide{width:100%}dialog{border:0;border-radius:16px;max-width:min(95vw,450px);width:100%;padding:20px;box-shadow:0 15px 60px #0004}dialog::backdrop{background:#14203390}dialog .actions{margin-top:15px}hr{border:0;border-top:1px solid var(--line);margin:16px 0}.pill{background:var(--accent-tint);padding:5px 9px;border-radius:8px} .empty{text-align:center;padding:24px;color:var(--muted)} .reorder{display:flex;gap:5px}.reorder button{padding:7px 10px}.top{display:flex;align-items:center;justify-content:space-between;gap:8px} .nowrap{white-space:nowrap}.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}.nav button span{font-size:.78rem}.history-toggle{display:block;width:100%;text-align:left;background:var(--secondary);color:var(--secondary-text);margin-top:8px}.history-details{margin-top:10px}.history-entry{border-bottom:1px solid var(--line);padding:12px 0}.history-entry:last-child{border:0}@media(max-width:440px){body{padding:9px 9px 85px}.card{padding:12px}.product{padding:10px 8px}.controls{gap:4px;flex-wrap:nowrap}.plus,.minus{min-width:42px;padding:8px}.qty{min-width:37px}.product-name{font-size:.91rem}.tiny{font-size:.74rem}.nav button{font-size:1rem;padding:9px 1px}.nav button span{font-size:.66rem}}
 
 /* V3.4: responsive desktop/mobile layout, preserving all V3.2 business rules */
@@ -73,14 +73,25 @@ dialog{max-height:88dvh;overflow:auto}#modalBody{overflow-wrap:anywhere}.transfe
 .test-channel{position:sticky;top:0;z-index:90;background:#c2410c;color:#fff4ed;text-align:center;padding:8px 12px;border-radius:10px;font-size:.84rem;font-weight:800;letter-spacing:.025em;line-height:1.35;box-shadow:0 2px 6px #0002;margin:0 0 8px;overflow-wrap:anywhere}
 @media(min-width:641px){.test-channel{top:68px}}
 
-/* V0.3: allow wrapped labels and amounts inside narrow statistic cards.
+/* V0.4: allow wrapped labels and amounts inside narrow statistic cards.
    Do not mask horizontal overflow: keep the complete text visible. */
 .grid{min-width:0}
 .stat{min-width:0;overflow-wrap:anywhere;hyphens:auto}
 .stat strong{min-width:0;overflow-wrap:anywhere}
+
+/* V0.4 initial setup and import dialogs. */
+body.setup-active > section:not(#setupScreen),body.setup-active > nav,body.setup-active > #backupReminder{display:none!important}
+#setupScreen{max-width:560px;margin:20px auto}
+#setupScreen .setup-title{text-align:center}
+#setupScreen .setup-options,.safety-steps{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:14px 0}
+#setupScreen button{white-space:normal;overflow-wrap:anywhere;min-height:44px;text-align:left}
+.import-change-details{margin:12px 0;border:1px solid var(--border,#bbb);border-radius:8px;padding:10px;overflow-wrap:anywhere}
+.import-change-details summary{cursor:pointer;font-weight:600}
+#safetyStatus,#resetChoice{overflow-wrap:anywhere}
 </style></head><body>
-<div class="test-channel" role="status">TESTVERSION · V0.3</div>
+<div class="test-channel" role="status">TESTVERSION · V0.4</div>
 <div class="top"><h1>🧾 Verkaufszähler Test</h1><span id="storageBadge" class="tiny muted"></span></div><div id="backupReminder" class="banner hidden"></div><div id="offlineNotice" class="banner hidden" role="status"><strong>Offline bereit.</strong> Der Verkaufszähler kann jetzt auch ohne Internetverbindung geöffnet werden. <button id="offlineDismiss" class="secondary" type="button">Verstanden</button></div>
+<section id="setupScreen" class="hidden"><div class="card"><div class="setup-title"><h2>Willkommen beim Verkaufszähler</h2><p class="muted">Wie möchtest du beginnen?</p></div><div class="setup-options"><button type="button" onclick="showSetupImports()">Daten übernehmen</button><button type="button" id="setupNew" class="secondary" onclick="beginEmptySetup()">Neu beginnen</button></div><div id="setupImportOptions" class="hidden"><h3>Daten übernehmen</h3><div class="setup-options"><button type="button" class="secondary" onclick="$('importFile').click()">Vollständige JSON-Sicherung</button><button type="button" class="secondary" onclick="$('transferFile').click()">Selektive JSON-Übertragung</button><button type="button" class="secondary" onclick="$('articleImportFile').click()">CSV-Artikelliste</button></div><p class="muted tiny">Die Daten bleiben auf diesem Gerät. Dateien werden nicht hochgeladen.</p></div></div></section>
 <section id="sales"><div class="card"><h2>Verkäufe</h2><div id="activeHeader"></div><p id="saleWakeStatus" class="wake-status hidden" aria-live="polite"></p><div id="stats" class="grid"></div><div id="salesActions" class="section-actions"></div></div><div id="searchPanel" class="card hidden"><label for="articleSearch">Artikel suchen</label><div class="search-row"><input id="articleSearch" type="search" placeholder="Artikelname oder Artikelnummer …" autocomplete="off" oninput="filterSales()"><button type="button" class="secondary" onclick="clearSearch()" aria-label="Suche löschen">✕</button></div><p id="searchCount" class="muted tiny" aria-live="polite"></p></div><div id="salesGroupActions" class="section-actions hidden"><button class="secondary" onclick="allSalesGroups(true)">Alle ausklappen</button><button class="secondary" onclick="allSalesGroups(false)">Alle einklappen</button></div><div id="salesList"></div><div id="undoDock" class="hidden"><button class="secondary wide" onclick="undoLast()">↶ Letzte Mengenänderung rückgängig</button></div></section>
 <section id="terms" class="hidden"><div class="card"><h2>Termine</h2><div id="termsList"></div></div><div class="card"><h2>Veranstaltung anlegen</h2><label>Markt</label><select id="visitMarket"></select><label for="visitEventName">Veranstaltungsname (optional)</label><input id="visitEventName" maxlength="120" placeholder="z. B. Frühlingsmarkt"><label>Startdatum</label><input type="date" id="startDate"><label>Enddatum</label><input type="date" id="endDate"><label>Standgebühr für die gesamte Veranstaltung (€)</label><input id="visitFee" type="number" min="0" step="0.01" placeholder="Standardgebühr verwenden"><p class="muted tiny">Die Standgebühr gilt für alle Tage zusammen.</p><button class="wide" id="createEventButton" onclick="createMarketEvent()">Veranstaltung anlegen</button><p id="eventFeedback" role="status" aria-live="polite" class="muted tiny"></p></div></section>
 <section id="markets" class="hidden"><div class="card"><div class="top"><h2>Märkte</h2><button onclick="marketEditor()">+ Markt</button></div><p class="muted tiny">Veranstaltungen zu deinen Märkten legst du unter „Termine“ an.</p><div id="marketsList"></div></div></section>
@@ -104,7 +115,7 @@ dialog{max-height:88dvh;overflow:auto}#modalBody{overflow-wrap:anywhere}.transfe
 <div class="card more-panel"><div id="moreCsvToggle"></div><div id="moreCsvBody" class="panel-body"><p class="muted tiny">Verkaufszahlen als CSV-Datei zur Auswertung am PC exportieren.</p><div class="section-actions"><button onclick="exportCSV('summary')">Veranstaltungsübersicht exportieren</button><button onclick="exportCSV('details')">Artikelverkäufe exportieren</button></div></div></div>
 <div class="card more-panel"><div id="moreSettingsToggle"></div><div id="moreSettingsBody" class="panel-body"><div class="settings-section"><h3>Erscheinungsbild</h3><div class="select-setting"><label for="setting-mode">Helligkeit</label><select id="setting-mode" onchange="onPreference('mode',this.value)"><option value="light">Hell</option><option value="dark">Dunkel</option><option value="system">Systemeinstellung</option></select></div><div class="select-setting"><label for="setting-theme">Farbschema</label><select id="setting-theme" onchange="onPreference('theme',this.value)"><option value="blue">Blau</option><option value="green">Grün</option><option value="purple">Violett</option><option value="orange">Orange</option><option value="teal">Petrol</option><option value="leopard">Leopard</option></select></div></div><div class="settings-section"><h3>Verkaufsansicht</h3><label class="setting-check"><input type="checkbox" id="setting-showArticleCode" onchange="onPreference('showArticleCode',this.checked)"><span>Artikelnummern anzeigen</span></label><label class="setting-check"><input type="checkbox" id="setting-showLastCapture" onchange="onPreference('showLastCapture',this.checked)"><span>Letzte Verkaufserfassung anzeigen</span></label><label class="setting-check"><input type="checkbox" id="setting-showSearch" onchange="onPreference('showSearch',this.checked)"><span>Suchfeld anzeigen</span></label><label class="setting-check"><input type="checkbox" id="setting-showGroupStats" onchange="onPreference('showGroupStats',this.checked)"><span>Verkaufsmengen und Umsatz je Gruppe anzeigen</span></label></div><div class="settings-section"><h3>Sicherungserinnerung</h3><label class="setting-check"><input type="checkbox" id="setting-backupReminder" onchange="onPreference('backupReminder',this.checked)"><span>Regelmäßige Sicherungserinnerung</span></label><div class="select-setting"><label for="setting-backupDays">Erinnerungsintervall</label><select id="setting-backupDays" onchange="onPreference('backupDays',this.value)"><option value="1">1 Tag</option><option value="3">3 Tage</option><option value="7">7 Tage</option><option value="14">14 Tage</option></select></div><label class="setting-check"><input type="checkbox" id="setting-afterEventBackup" onchange="onPreference('afterEventBackup',this.checked)"><span>Sicherungserinnerung nach Veranstaltungsabschluss</span></label></div><div class="settings-section"><h3>Bedienung</h3><label class="setting-check"><input type="checkbox" id="setting-keepAwake" onchange="onPreference('keepAwake',this.checked)"><span>Bildschirm während des Verkaufs wach halten</span></label><p class="muted tiny" id="wakeStatus" aria-live="polite"></p><label class="setting-check"><input type="checkbox" id="setting-vibration" onchange="onPreference('vibration',this.checked)"><span>Vibration bei Mengenänderungen</span></label><p class="muted tiny" id="vibrationStatus" aria-live="polite"></p></div></div></div>
 <div class="card more-panel"><div id="moreDataToggle"></div><div id="moreDataBody" class="panel-body"><p class="muted tiny lock-notice" id="resetLockHint" aria-live="polite"></p><div class="reset-actions"><button id="resetBusinessBtn" class="danger-outline wide" onclick="openResetDialog(false)">Alle Geschäftsdaten löschen</button><p class="muted tiny">Löscht Artikel, Gruppen, Märkte und Veranstaltungen. Einstellungen bleiben erhalten.</p><button id="resetFactoryBtn" class="danger-outline wide" onclick="openResetDialog(true)">Werkseinstellungen wiederherstellen</button><p class="muted tiny">Löscht alle Inhalte und setzt die Einstellungen zurück.</p></div></div></div>
-<div class="card more-panel"><div id="moreAboutToggle"></div><div id="moreAboutBody" class="panel-body"><h3>Verkaufszähler Test · V0.3</h3><p class="muted tiny">Funktionsstand: HTML V3.5.3.</p><p id="offlineStatus" class="muted tiny" aria-live="polite">Offline-Bereitschaft wird geprüft.</p><p class="muted tiny">Deine Daten werden lokal im Browser auf diesem Gerät gespeichert. Testdaten sind vom späteren Produktivspeicher getrennt.</p><p class="muted tiny">Beim Löschen der Browserdaten können sie verloren gehen. Erstelle deshalb regelmäßig eine vollständige Sicherung.</p></div></div></section>
+<div class="card more-panel"><div id="moreAboutToggle"></div><div id="moreAboutBody" class="panel-body"><h3>Verkaufszähler Test · V0.4</h3><p class="muted tiny">Verkaufsfunktionen: HTML V3.5.3. Neu: Ersteinrichtung und Importsicherheit.</p><p id="offlineStatus" class="muted tiny" aria-live="polite">Offline-Bereitschaft wird geprüft.</p><p class="muted tiny">Deine Daten werden lokal im Browser auf diesem Gerät gespeichert. Testdaten sind vom späteren Produktivspeicher getrennt.</p><p class="muted tiny">Beim Löschen der Browserdaten können sie verloren gehen. Erstelle deshalb regelmäßig eine vollständige Sicherung.</p></div></div></section>
 <nav class="nav"><button data-tab="sales" class="active" onclick="tab('sales')">🛒<span>Verkäufe</span></button><button data-tab="terms" onclick="tab('terms')">📅<span>Termine</span></button><button data-tab="markets" onclick="tab('markets')">🏪<span>Märkte</span></button><button data-tab="history" onclick="tab('history')">🕘<span>Historie</span></button><button data-tab="more" onclick="tab('more')">⚙️<span>Mehr</span></button></nav>
 <dialog id="modal"><h2 id="modalTitle"></h2><div id="modalBody"></div><div class="actions"><button id="modalCancel" class="secondary" onclick="closeModal()">Abbrechen</button><button id="modalSave">Speichern</button></div></dialog>
 <script>
@@ -112,11 +123,11 @@ dialog{max-height:88dvh;overflow:auto}#modalBody{overflow-wrap:anywhere}.transfe
 const DB='verkaufszaehler-pwa-test',KEY='state',NO_GROUP='ungrouped';
 const defaultUI=()=>({salesClosed:[],termOpen:[],termDays:{},moreOpen:[],manageClosed:[],historySort:'qty'});
 const defaultSettings=()=>({mode:'light',theme:'blue',showArticleCode:false,showLastCapture:true,showSearch:true,showGroupStats:true,backupReminder:true,backupDays:7,afterEventBackup:true,keepAwake:false,vibration:false});
-let db=null,state={version:35,markets:[],items:[],groups:[],events:[],activeDayId:null,lastBackup:null,backupPendingEvent:null,settings:defaultSettings(),ui:defaultUI()},undo=[],currentTab='sales',expandedHistoryMarkets=new Set(),expandedHistory=new Set(),historySelectedDays=Object.create(null),sortMode=false,drag=null;
+let db=null,state={version:35,markets:[],items:[],groups:[],events:[],activeDayId:null,lastBackup:null,backupPendingEvent:null,settings:defaultSettings(),ui:defaultUI(),setupComplete:false},undo=[],currentTab='sales',expandedHistoryMarkets=new Set(),expandedHistory=new Set(),historySelectedDays=Object.create(null),sortMode=false,drag=null;
 
 const $=x=>document.getElementById(x),id=()=>globalThis.crypto?.randomUUID?.()||'id'+Date.now()+Math.random(),today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')},fmt=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n/100),euro=n=>(n/100).toFixed(2),cents=s=>{let n=Number(String(s).replace(',','.'));return String(s).trim()!==''&&Number.isFinite(n)&&n>=0&&Number.isSafeInteger(Math.round(n*100))?Math.round(n*100):null},esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),market=i=>state.markets.find(m=>m.id===i),item=i=>state.items.find(m=>m.id===i),ev=i=>state.events.find(e=>e.id===i),day=i=>state.events.flatMap(e=>e.days).find(d=>d.id===i),active=()=>day(state.activeDayId),parent=d=>state.events.find(e=>e.days.some(x=>x.id===d.id)),sum=d=>Object.values(d.entries||{}).reduce((a,x)=>a+x.qty*x.price,0),pieces=d=>Object.values(d.entries||{}).reduce((a,x)=>a+x.qty,0),total=e=>e.days.reduce((a,d)=>a+sum(d),0),qty=e=>e.days.reduce((a,d)=>a+pieces(d),0),notify=s=>alert(s),dates=(start,end)=>{let a=new Date(start+'T12:00:00'),b=new Date(end+'T12:00:00'),out=[];if(isNaN(a)||isNaN(b)||a>b)throw Error('Ungültiger Zeitraum');for(;a<=b;a.setDate(a.getDate()+1)){if(out.length>=366)throw Error('Maximal 366 Tage pro Veranstaltung');out.push([a.getFullYear(),String(a.getMonth()+1).padStart(2,'0'),String(a.getDate()).padStart(2,'0')].join('-'))}return out};
 function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('data');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}function readDB(){return new Promise((resolve,reject)=>{const r=db.transaction('data').objectStore('data').get(KEY);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}function persist(){return new Promise((resolve,reject)=>{if(!db)return reject(Error('Datenbank nicht verfügbar'));const t=db.transaction('data','readwrite');t.objectStore('data').put(state,KEY);t.oncomplete=resolve;t.onerror=()=>reject(t.error)})}async function save(){try{await persist();return true}catch(err){notify('Speichern fehlgeschlagen: '+err.message);return false}}function commit(){const saved=save();render();return saved}function snapshot(did,iid,field){const x=day(did)?.entries?.[iid];if(!x)return;undo.push({did,iid,field,previous:x[field],previousCapture:x.lastAddedAt||null});if(undo.length>30)undo.shift()}function undoLast(){if(!undo.length)return;const u=undo.pop(),x=day(u.did)?.entries?.[u.iid];if(x&&u.did===state.activeDayId){x[u.field]=u.previous;if(u.field==='qty'){if(u.previousCapture)x.lastAddedAt=u.previousCapture;else delete x.lastAddedAt}}commit()}
-function tab(t){if(currentTab==='history'&&t!=='history'){clearHistoryView()}if(currentTab==='more'&&t!=='more'){cancelDrag();sortMode=false;}currentTab=t;for(const s of ['sales','terms','markets','history','more'])$(s).classList.toggle('hidden',s!==t);document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));render()}function modal(title,html,onSave,saveLabel='Speichern'){$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modalSave').textContent=saveLabel;$('modalSave').classList.remove('danger');$('modalSave').disabled=false;$('modalCancel').classList.remove('hidden');$('modalSave').onclick=onSave;if(!$('modal').open)$('modal').showModal()}function closeModal(){$('modal').close()}
+function tab(t){if(currentTab==='history'&&t!=='history'){clearHistoryView()}if(currentTab==='more'&&t!=='more'){cancelDrag();sortMode=false;}currentTab=t;for(const s of ['sales','terms','markets','history','more'])$(s).classList.toggle('hidden',s!==t);document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));render()}function modal(title,html,onSave,saveLabel='Speichern'){$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modalSave').textContent=saveLabel;$('modalSave').classList.remove('danger');$('modalSave').disabled=false;$('modalCancel').classList.remove('hidden');$('modalSave').onclick=onSave;if(!$('modal').open)$('modal').showModal()}function closeModal(){if(writeInProgress&&$('modalCancel').disabled)return;clearSafetyGate();$('modal').close()}
 function marketEditor(mid){const m=mid?market(mid):null;modal(m?'Markt bearbeiten':'Neuer Markt',`<label>Name</label><input id="mName" maxlength="120" value="${esc(m?.name||'')}"><label>Standard-Standgebühr (€)</label><input id="mFee" type="number" min="0" step="0.01" value="${m?euro(m.fee):'0.00'}">`,()=>{const name=$('mName').value.trim(),fee=cents($('mFee').value);if(!name||fee===null)return notify('Bitte gültigen Namen und Betrag eingeben.');if(m){m.name=name;m.fee=fee;synchronizeMarketNames(state)}else state.markets.push({id:id(),name,fee,archived:false});closeModal();commit()})}
 function toggleMarket(mid){const m=market(mid);if(!m)return;if(!m.archived&&state.events.some(e=>e.marketId===mid&&e.status!=='closed'))return notify('Bitte zuerst offene Veranstaltungen dieses Marktes abschließen.');if(!confirm(m.archived?'Markt reaktivieren?':'Markt archivieren? Die Historie bleibt erhalten.'))return;m.archived=!m.archived;commit()}
 function group(gid){return state.groups.find(g=>g.id===gid)}
@@ -191,7 +202,7 @@ const selector=$('visitMarket'),old=selector.value;selector.innerHTML=state.mark
 $('termsList').innerHTML=state.events.some(e=>e.status!=='closed')?[...state.events].filter(e=>e.status!=='closed').sort((a,b)=>b.start.localeCompare(a.start)).map(e=>{const open=state.ui.termOpen.includes(e.id);return `<div class="history-entry"><div class="flex between"><div class="grow"><strong>${esc(eventTitle(e))}</strong>${eventVenueHTML(e)}<div class="muted tiny">${esc(e.start)}${e.end!==e.start?' – '+esc(e.end):''} · ${e.days.some(d=>d.status==='open')?'Laufend':e.days.every(d=>d.status==='pending')?'Geplant':'Offen'} · ${qty(e)} Stück</div></div><div class="right"><strong>${fmt(total(e))}</strong><div class="muted tiny">Nach Gebühr: ${fmt(total(e)-e.fee)}</div></div></div><button class="history-toggle" aria-expanded="${open}" onclick="toggleTerm('${e.id}')">${open?'▴ Details einklappen':'▾ Details ansehen'}</button>${open?`<div class="term-details">${detailHTML(e)}</div>`:''}</div>`}).join(''):'<div class="empty">Keine geplanten oder laufenden Veranstaltungen.</div>';
 $('historyList').innerHTML=renderHistoryGroups();
 renderMore();renderSettings();renderArticleTools();renderTransferTools();
-$('backupStatus').textContent=state.lastBackup?'Letzter Sicherungsdownload: '+new Date(state.lastBackup).toLocaleString('de-DE'):'Noch keine Sicherung erstellt.';renderBackupReminder();syncWakeLock()}
+$('backupStatus').textContent=state.lastBackup?'Letzter vollständiger Export: '+new Date(state.lastBackup).toLocaleString('de-DE'):'Noch keine Sicherung erstellt.';renderBackupReminder();syncWakeLock()}
 function removeTermState(eid){setMembership(state.ui.termOpen,eid,false);delete state.ui.termDays[eid]}
 function showEvent(eid){const e=ev(eid);if(!e)return;if(e.status==='closed'){revealHistory(e);tab('history')}else{setMembership(state.ui.termOpen,eid,true);save();tab('terms')}}
 function toggleTerm(eid){if(!ev(eid)||ev(eid).status==='closed')return;setMembership(state.ui.termOpen,eid,!state.ui.termOpen.includes(eid));commit()}
@@ -266,7 +277,18 @@ function normalizeState(x){if(!valid(x))throw Error('Ungültige Sicherungsdatei'
  x.groups=[34,35].includes(x.version)?x.groups:[];if(!Array.isArray(x.groups)||!x.groups.every(g=>g&&safeId(g.id)&&![NO_GROUP,'active-section'].includes(g.id)&&typeof g.name==='string'&&g.name.trim())||!unique(x.groups.map(g=>g.id)))throw Error('Ungültige Artikelgruppen');
  x.items.forEach(it=>{it.groupId=x.groups.some(g=>g.id===it.groupId)?it.groupId:null;it.archived=!!it.archived});const old=[34,35].includes(x.version)&&x.ui&&typeof x.ui==='object'?x.ui:{};const arr=(v,allowed)=>Array.isArray(v)?[...new Set(v.filter(k=>allowed.includes(k)))]:[];const groups=[NO_GROUP,...x.groups.map(g=>g.id)];const openEvents=x.events.filter(e=>e.status!=='closed');const termDays={};for(const e of openEvents){const ids=dayIdsForEvent(e,old.termDays?.[e.id]);if(ids.length)termDays[e.id]=ids};x.ui={salesClosed:arr(old.salesClosed,groups),manageClosed:arr(old.manageClosed,[...groups,'active-section']),termOpen:arr(old.termOpen,openEvents.map(e=>e.id)),termDays,moreOpen:arr(Array.isArray(old.moreOpen)?old.moreOpen.map(k=>k==='transfer'?'backup':k):[],['articles','backup','data','csv','settings','archive','about']),historySort:['name','qty','revenue'].includes(old.historySort)?old.historySort:'qty'};
  const legacy=x.version!==35;normalizeItemCodes(x.items,legacy);synchronizeMarketNames(x);for(const e of x.events){if(e.eventName!=null&&(typeof e.eventName!=='string'||e.eventName.trim().length>120))throw Error('Ungültiger Veranstaltungsname in der Sicherung.');e.eventName=(e.eventName||'').trim();e.started=!!e.started||e.days.some(d=>d.status!=='pending');for(const d of e.days)for(const entry of Object.values(d.entries)){if(entry.lastAddedAt&&!Number.isFinite(Date.parse(entry.lastAddedAt)))delete entry.lastAddedAt;else if(entry.lastAddedAt)entry.lastAddedAt=new Date(entry.lastAddedAt).toISOString()}}x.settings=normalizedSettings(legacy?null:x.settings);x.backupPendingEvent=!legacy&&x.events.some(e=>e.id===x.backupPendingEvent&&e.status==='closed')?x.backupPendingEvent:null;x.version=35;delete x.large;x.activeDayId=allDays.find(d=>d.status==='open')?.id||null;x.lastBackup=x.lastBackup||null;return x}
-async function importJSON(event){const f=event.target.files?.[0];event.target.value='';if(!f)return;if(isArticleImportLocked())return notify('Sicherung wiederherstellen ist während einer begonnenen Veranstaltung gesperrt. Schließe zuerst die Veranstaltung ab.');try{const raw=JSON.parse(await f.text());if(isArticleImportLocked())return notify('Sicherung wiederherstellen ist während einer begonnenen Veranstaltung gesperrt. Schließe zuerst die Veranstaltung ab.');if(raw?.format===TRANSFER_FORMAT)throw Error('Dies ist eine Übertragungsdatei. Wähle unter „Sicherung & Übertragung“ die selektive Übertragung.');if(raw?.format)throw Error('Dieses Dateiformat wird nicht unterstützt. Wähle eine passende Sicherungsdatei.');const incoming=normalizeState([31,34,35].includes(raw?.version)?raw:raw?.version===3?migrateV3(raw):migrateV2(raw));const discrepancies=incoming.events.filter(e=>e.legacyTotal!==undefined&&e.legacyTotal!==total(e)).length;if(discrepancies)notify('Hinweis: Bei '+discrepancies+' älteren Verkaufstagen können Umsätze wegen unterschiedlicher Einzelpreise abweichen.');if(!confirm('Alle vorhandenen Inhalte und Einstellungen durch diese Sicherung ersetzen? Erstelle vorher eine vollständige Sicherung.'))return;const before=state;state=incoming;try{await persist()}catch(err){state=before;throw err}undo=[];clearHistoryView();sortMode=false;$('articleSearch').value='';wakeAttempted=false;render();notify('Import erfolgreich.')}catch(err){notify('Import fehlgeschlagen: '+(err instanceof SyntaxError?'Die Datei ist beschädigt oder keine JSON-Sicherung. Wähle eine passende Sicherungsdatei.':err.message))}}
+async function importJSON(event){
+ const f=event.target.files?.[0];event.target.value='';if(!f)return;
+ if(isArticleImportLocked())return notify('Sicherung wiederherstellen ist während einer begonnenen Veranstaltung gesperrt. Schließe zuerst die Veranstaltung ab.');
+ try{const raw=JSON.parse((await f.text()).replace(/^\uFEFF/,''));if(isArticleImportLocked())return notify('Sicherung wiederherstellen ist während einer begonnenen Veranstaltung gesperrt.');
+ if(raw?.format===TRANSFER_FORMAT)throw Error('Dies ist eine Übertragungsdatei. Wähle die selektive Übertragung.');
+ if(raw?.format)throw Error('Dieses Dateiformat wird nicht unterstützt. Wähle eine passende Sicherungsdatei.');
+ const incoming=normalizeState([31,34,35].includes(raw?.version)?raw:raw?.version===3?migrateV3(raw):migrateV2(raw));
+ validateImportedRecords(incoming);incoming.setupComplete=true;incoming.lastBackup=state.lastBackup;
+ const discrepancies=incoming.events.filter(e=>e.legacyTotal!==undefined&&e.legacyTotal!==total(e)).length;
+ fullPreview(incoming,discrepancies);
+ }catch(err){notify('Import fehlgeschlagen: '+(err instanceof SyntaxError?'Die Datei ist beschädigt oder keine JSON-Sicherung. Wähle eine passende Sicherungsdatei.':err.message))}
+}
 
 function startSort(){sortMode=true;setMembership(state.ui.moreOpen,'articles',true);commit()}
 function finishSort(){cancelDrag();sortMode=false;render()}
@@ -305,7 +327,13 @@ function updateCaptureLabels(){if(currentTab!=='sales'||!state.settings.showLast
 function setLastQuantity(d,iid,n){const x=d.entries[iid],previous=x.qty;if(previous===n)return false;snapshot(d.id,iid,'qty');x.qty=n;if(n>previous)x.lastAddedAt=new Date().toISOString();return true}
 function rememberEventBackup(e){if(state.settings.afterEventBackup)state.backupPendingEvent=e.id}
 function dismissEventBackup(){state.backupPendingEvent=null;commit()}
-function renderBackupReminder(){const b=$('backupReminder'),p=state.settings;const pending=p.afterEventBackup&&state.backupPendingEvent&&ev(state.backupPendingEvent)?.status==='closed';const due=p.backupReminder&&(!state.lastBackup||Date.now()-new Date(state.lastBackup).getTime()>p.backupDays*86400000);b.classList.toggle('hidden',!pending&&!due);b.innerHTML=pending?'<strong>Veranstaltung abgeschlossen.</strong> Jetzt eine Sicherung erstellen? <div class="section-actions"><button onclick="openBackup()">Zur Sicherung</button><button class="secondary" onclick="dismissEventBackup()">Später</button></div>':due?'Eine Sicherung ist fällig. <button class="secondary" onclick="openBackup()">Zur Sicherung</button>':''}
+function renderBackupReminder(){
+ const b=$('backupReminder'),p=state.settings;if(active()||state.setupComplete===false){b.classList.add('hidden');return}
+ const pending=p.afterEventBackup&&state.backupPendingEvent&&ev(state.backupPendingEvent)?.status==='closed';
+ const due=p.backupReminder&&(!state.lastBackup||Date.now()-new Date(state.lastBackup).getTime()>p.backupDays*86400000);
+ b.classList.toggle('hidden',!pending&&!due);
+ b.innerHTML=pending?'<strong>Veranstaltung abgeschlossen.</strong> Jetzt eine Sicherung erstellen? <div class="section-actions"><button onclick="exportJSON()">Jetzt sichern</button><button class="secondary" onclick="dismissEventBackup()">Schließen</button></div>':due?'Eine Sicherung ist fällig. <button class="secondary" onclick="openBackup()">Zur Sicherung</button>':'';
+}
 async function doBackup(){try{const timestamp=new Date().toISOString(),payload=JSON.stringify({...state,lastBackup:timestamp,backupPendingEvent:null},null,2);download('verkaufszaehler-pwa-test-'+today()+'.json',payload,'application/json');state.lastBackup=timestamp;state.backupPendingEvent=null;await save();render();notify('Der Download wurde gestartet. Prüfe, ob die Sicherungsdatei gespeichert wurde.')}catch(err){notify('Sicherung konnte nicht erstellt werden: '+err.message)}}
 function normalizeCode(raw){const x=String(raw??'').trim().toUpperCase(),m=x.match(/^A?(\d{1,3})$/);if(!m)return null;const n=Number(m[1]);return n>0?'A'+String(n).padStart(3,'0'):null}
 function nextCode(used){for(let n=1;n<=999;n++){const c='A'+String(n).padStart(3,'0');if(!used.has(c))return c}return null}
@@ -349,8 +377,22 @@ function planArticleImport(text){const base=catalogFingerprint(),parsed=parseCSV
 }
 function applyCatalogOrder(plan){const itMap=new Map(plan.items.map(x=>[x.id,x])),gMap=new Map(plan.groups.map(x=>[x.id,x]));const mentioned=new Set(plan.orderedIds),namedGroups=new Set(plan.orderedGroups);return{items:[...plan.orderedIds.map(i=>itMap.get(i)),...plan.items.filter(i=>!mentioned.has(i.id))],groups:[...plan.orderedGroups.map(i=>gMap.get(i)),...plan.groups.filter(g=>!namedGroups.has(g.id))]}}
 function showArticleErrors(errors){modal('Import nicht möglich',`<p class="error-text"><strong>${errors.length} Fehler gefunden. Es werden keine Änderungen vorgenommen.</strong></p><div class="import-error-list">${errors.map(e=>`<div class="rowline"><strong>Zeile ${esc(e.line)} · ${esc(e.field)}</strong><div class="error-text tiny">${esc(e.message)}</div></div>`).join('')}</div>`,closeModal,'Schließen');$('modalCancel').classList.add('hidden')}
-async function importArticles(event){const f=event.target.files?.[0];event.target.value='';if(!f)return;if(isArticleImportLocked())return notify('Artikelimport ist während einer begonnenen Veranstaltung gesperrt.');if(f.size>5*1024*1024)return notify('CSV-Datei ist größer als 5 MB.');let plan;try{plan=planArticleImport(await f.text())}catch(err){return showArticleErrors([{line:1,field:'CSV-Datei',message:err.message}])}if(plan.errors.length)return showArticleErrors(plan.errors);modal('Artikellisten-Import',`<p class="muted tiny">Artikel werden erst nach deiner Bestätigung übernommen. Verkaufshistorie und nicht aufgeführte Artikel bleiben unverändert.</p><div class="import-stats"><div><span>Neu</span><strong>${plan.created}</strong></div><div><span>Aktualisiert</span><strong>${plan.updated}</strong></div><div><span>Unverändert</span><strong>${plan.unchanged}</strong></div><div><span>Neue Gruppen</span><strong>${plan.newGroups}</strong></div></div><label for="catalogOrder">Reihenfolge</label><select id="catalogOrder"><option value="keep">Bisherige Sortierung beibehalten</option><option value="csv">Reihenfolge aus CSV übernehmen</option></select><p class="muted tiny">Bei Übernahme der Dateireihenfolge bleiben nicht aufgeführte Artikel und Gruppen am Ende in ihrer bisherigen Reihenfolge.</p><p class="muted tiny">Bei Bedarf vorher eine vollständige Sicherung erstellen.</p>`,()=>confirmArticleImport(plan,$('catalogOrder').value),'Importieren')}
-async function confirmArticleImport(plan,order){if(isArticleImportLocked())return notify('Artikelimport ist während einer begonnenen Veranstaltung gesperrt.');if(plan.base!==catalogFingerprint())return notify('Die Artikelliste hat sich seit der Vorschau geändert. Bitte importiere die Datei erneut.');if(plan.errors.length)return;const next=order==='csv'?applyCatalogOrder(plan):{items:plan.items,groups:plan.groups};const oldItems=state.items,oldGroups=state.groups;$('modalSave').disabled=true;state.items=next.items;state.groups=next.groups;try{await persist();closeModal();sortMode=false;render();notify('Artikelliste erfolgreich importiert: '+plan.created+' neu, '+plan.updated+' aktualisiert.')}catch(err){state.items=oldItems;state.groups=oldGroups;render();notify('Import fehlgeschlagen: '+err.message)}finally{$('modalSave').disabled=false}}
+async function importArticles(event){
+ const f=event.target.files?.[0];event.target.value='';if(!f)return;if(isArticleImportLocked())return notify('Artikelimport ist während einer begonnenen Veranstaltung gesperrt.');if(f.size>5*1024*1024)return notify('CSV-Datei ist größer als 5 MB.');
+ let plan;try{plan=planArticleImport(await f.text())}catch(err){return showArticleErrors([{line:1,field:'CSV-Datei',message:err.message}])}
+ if(isArticleImportLocked())return notify('Artikelimport ist während einer begonnenen Veranstaltung gesperrt.');if(plan.errors.length)return showArticleErrors(plan.errors);
+ plan.fullBase=dataFingerprint();
+ modal('Importvorschau – Artikelliste',`<p class="muted tiny">Verkaufshistorie und nicht aufgeführte Artikel bleiben unverändert.</p><div class="import-stats"><div><span>Neu</span><strong>${plan.created}</strong></div><div><span>Aktualisiert</span><strong>${plan.updated}</strong></div><div><span>Unverändert</span><strong>${plan.unchanged}</strong></div><div><span>Neue Gruppen</span><strong>${plan.newGroups}</strong></div></div><label for="catalogOrder">Reihenfolge</label><select id="catalogOrder"><option value="keep">Bisherige Sortierung beibehalten</option><option value="csv">Reihenfolge aus CSV übernehmen</option></select><p class="muted tiny">Nicht aufgeführte Artikel und Gruppen bleiben am Ende in ihrer bisherigen Reihenfolge.</p><div id="articleChangeDetails"></div>`,()=>confirmArticleImport(plan,$('catalogOrder').value),'Import bestätigen');
+ $('catalogOrder').onchange=()=>refreshArticlePreview(plan);refreshArticlePreview(plan);
+}
+async function confirmArticleImport(plan,order){
+ if(isArticleImportLocked())return notify('Artikelimport ist während einer begonnenen Veranstaltung gesperrt.');
+ if(plan.base!==catalogFingerprint()||plan.fullBase!==dataFingerprint())return notify('Der Datenbestand hat sich seit der Vorschau geändert. Bitte importiere die Datei erneut.');
+ if(plan.errors.length)return;
+ const next=articleCandidate(plan,order);
+ try{validateImportedRecords(next)}catch(err){return notify('Importprüfung fehlgeschlagen: '+err.message)}
+ await proceedImport(next,plan.fullBase,'Artikelliste erfolgreich importiert: '+plan.created+' neu, '+plan.updated+' aktualisiert.');
+}
 
 
 function groupDayStats(d,gid){let qty=0,revenue=0;for(const [iid,x] of Object.entries(d?.entries||{})){const it=item(iid),actual=it?itemGroup(it):NO_GROUP;if(actual===gid){qty+=x.qty;revenue+=x.qty*x.price}}return{qty,revenue}}
@@ -368,7 +410,7 @@ function renderTransferTools(){const locked=isArticleImportLocked();for(const ke
 function legacyStableId(label,value){let h=2166136261,j=0x9e3779b9;const s=String(value);for(let n=0;n<s.length;n++){h=Math.imul(h^s.charCodeAt(n),16777619);j=Math.imul(j^s.charCodeAt(n),2246822519)}return 'legacy-'+label+'-'+(h>>>0).toString(16)+'-'+(j>>>0).toString(16)}
 function readTransferSource(raw){if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Keine gültige JSON-Sicherung.');let copy=structuredClone(raw);const packageFile=copy.format===TRANSFER_FORMAT;if(copy.format&&!packageFile)throw Error('Unbekanntes Datei-Format.');if(packageFile&&(copy.formatVersion!==TRANSFER_VERSION||copy.version!==35))throw Error('Nicht unterstützte Übertragungsdatei.');const hasSettings=copy.version===35&&copy.settings&&typeof copy.settings==='object'&&!Array.isArray(copy.settings);const originalVersion=copy.version;
  if(![31,34,35].includes(copy.version)){if(copy.version===3){const old=copy;copy=migrateV3(old);copy.events.forEach((e,i)=>{const v=old.visits[i];e.id=safeTransferId(v.id)?v.id:legacyStableId('visit3',JSON.stringify([v.marketId,v.date,i]));e.days[0].id=legacyStableId('day3',e.id+'|'+e.days[0].date)})}else{copy=migrateV2(copy);const mapping=new Map();for(const m of copy.markets){const old=m.id;m.id=legacyStableId('market2',m.name);mapping.set(old,m.id)}for(const e of copy.events){e.marketId=mapping.get(e.marketId);e.id=legacyStableId('visit2',e.marketId+'|'+e.start);e.days[0].id=legacyStableId('day2',e.id)}}}
- delete copy.format;delete copy.formatVersion;delete copy.exportedAt;const data=normalizeState(copy);const sourceItems=new Map(data.items.map(it=>[it.id,it]));for(const e of data.events){if(!safeTransferId(e.marketId))throw Error('Ungültige Marktzuordnung in der Veranstaltung „'+e.marketName+'“.');for(const d of e.days){for(const [iid,entry] of Object.entries(d.entries)){if(!safeTransferId(iid))throw Error('Ungültige Artikelkennung in Verkaufsdaten.');if(typeof entry.name!=='string'||!entry.name.trim())entry.name=sourceItems.get(iid)?.name||'Artikel (historisch)';}}}
+ delete copy.format;delete copy.formatVersion;delete copy.exportedAt;const data=normalizeState(copy);validateImportedRecords(data);const sourceItems=new Map(data.items.map(it=>[it.id,it]));for(const e of data.events){if(!safeTransferId(e.marketId))throw Error('Ungültige Marktzuordnung in der Veranstaltung „'+e.marketName+'“.');for(const d of e.days){for(const [iid,entry] of Object.entries(d.entries)){if(!safeTransferId(iid))throw Error('Ungültige Artikelkennung in Verkaufsdaten.');if(typeof entry.name!=='string'||!entry.name.trim())entry.name=sourceItems.get(iid)?.name||'Artikel (historisch)';}}}
  return {data,hasSettings:!!hasSettings,packageFile,originalVersion,excluded:data.events.filter(e=>!isTransferableEvent(e)).length};}
 function sourceFromCurrent(){return {data:structuredClone(state),hasSettings:true,packageFile:false,originalVersion:35,excluded:state.events.filter(e=>!isTransferableEvent(e)).length}}
 function selectedSet(selection,key){return new Set(Array.isArray(selection[key])?selection[key]:[])}
@@ -419,15 +461,200 @@ function choicesFromDialog(){const choices={};document.querySelectorAll('#modalB
 function conflictHTML(conflicts){return conflicts.length?`<h3>Konflikte und mögliche Duplikate</h3>${conflicts.map(c=>`<div class="transfer-conflict"><strong>${esc(c.title)}</strong><p class="muted tiny">${esc(c.description)}</p><select aria-label="${esc(c.title)}" data-transfer-choice="${esc(c.key)}" onchange="refreshImportPlan()">${c.options.map(([value,label])=>`<option value="${esc(value)}" ${value===c.initial?'selected':''}>${esc(label)}</option>`).join('')}</select></div>`).join('')}`:''}
 let transferPreview=null;
 function planSummary(plan){return `<div class="transfer-table"><div class="transfer-table-head"><span>Daten</span><span>Neu</span><span>Aktualisiert</span><span>Behalten</span></div>${transferKinds.map(k=>`<div><span>${transferName[k]}</span><span>${plan.byKind[k].added}</span><span>${plan.byKind[k].updated}</span><span>${plan.byKind[k].skipped}</span></div>`).join('')}</div>${plan.settingsChanged?'<p class="muted tiny">Persönliche Einstellungen werden übernommen.</p>':''}${!plan.counts.added&&!plan.counts.updated&&!plan.settingsChanged&&!plan.errors.length?'<p class="muted tiny">Alle vorhandenen Einträge bleiben unverändert. Kein Import nötig.</p>':''}${plan.warnings.length?`<div class="transfer-note"><strong>Hinweise</strong><ul>${plan.warnings.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${plan.errors.length?`<div class="transfer-note error-text"><strong>Import nicht möglich</strong><ul>${plan.errors.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}`}
-function openTransferPreview(pkg,back){if(isArticleImportLocked())return notify('Import während einer begonnenen Veranstaltung gesperrt.');const conflicts=buildConflicts(pkg);transferPreview={pkg,base:transferFingerprint()};modal('Importvorschau',`<p class="muted tiny">Vorhandene Inhalte bleiben erhalten, sofern du keine Änderung auswählst.</p>${dependencyText(pkg)}${conflictHTML(conflicts)}<h3>Ergebnis der Auswahl</h3><div id="transferPlanSummary" aria-live="polite"></div>${back?'<button type="button" class="secondary transfer-dialog-back" id="transferBack">← Auswahl ändern</button>':''}`,()=>confirmTransferImport(),'Importieren');if(back)$('transferBack').onclick=back;refreshImportPlan()}
-function refreshImportPlan(){if(!transferPreview)return;const plan=mergeTransferPackage(transferPreview.pkg,choicesFromDialog());$('transferPlanSummary').innerHTML=planSummary(plan);$('modalSave').disabled=!!plan.errors.length||(!plan.counts.added&&!plan.counts.updated&&!plan.settingsChanged)}
+function openTransferPreview(pkg,back){if(isArticleImportLocked())return notify('Import während einer begonnenen Veranstaltung gesperrt.');const conflicts=buildConflicts(pkg);transferPreview={pkg,base:dataFingerprint()};modal('Importvorschau',`<p class="muted tiny">Vorhandene Inhalte bleiben erhalten, sofern du keine Änderung auswählst.</p>${dependencyText(pkg)}${conflictHTML(conflicts)}<h3>Ergebnis der Auswahl</h3><div id="transferPlanSummary" aria-live="polite"></div>${back?'<button type="button" class="secondary transfer-dialog-back" id="transferBack">← Auswahl ändern</button>':''}`,()=>confirmTransferImport(),'Importieren');if(back)$('transferBack').onclick=back;refreshImportPlan()}
+function refreshImportPlan(){
+ if(!transferPreview)return;const plan=mergeTransferPackage(transferPreview.pkg,choicesFromDialog());
+ $('transferPlanSummary').innerHTML=planSummary(plan)+(!plan.errors.length?importDetails(plan.next)+backupNotice(plan.next):'');
+ $('modalSave').disabled=!!plan.errors.length||(!plan.counts.added&&!plan.counts.updated&&!plan.settingsChanged);
+ $('modalSave').textContent=backupRequired(plan.next)?'Weiter zur Sicherheitskopie':'Import bestätigen';
+}
 function cleanupTransient(){cancelDrag();undo=[];clearHistoryView();sortMode=false;transferPreview=null;$('articleSearch').value='';wakeAttempted=false}
-async function confirmTransferImport(){if(!transferPreview||isArticleImportLocked())return notify('Import während einer begonnenen Veranstaltung gesperrt.');if(transferPreview.base!==transferFingerprint())return notify('Der Datenbestand hat sich geändert. Bitte Import erneut öffnen.');const plan=mergeTransferPackage(transferPreview.pkg,choicesFromDialog());if(plan.errors.length)return refreshImportPlan();if(!plan.counts.added&&!plan.counts.updated&&!plan.settingsChanged)return;const overwritten=plan.counts.updated;if(overwritten&&!confirm(overwritten+' bestehende Einträge werden aktualisiert oder ersetzt. Frühere Änderungen an ersetzten Veranstaltungen gehen verloren. Import wirklich durchführen?'))return;const before=state;let incoming;try{incoming=normalizeState(plan.next)}catch(err){return notify('Importprüfung fehlgeschlagen: '+err.message)}$('modalSave').disabled=true;state=incoming;try{await persist()}catch(err){state=before;render();notify('Import fehlgeschlagen: '+err.message);$('modalSave').disabled=false;return}$('modalSave').disabled=false;closeModal();cleanupTransient();render();notify('Import erfolgreich: '+plan.counts.added+' neu, '+plan.counts.updated+' aktualisiert, '+plan.counts.skipped+' unverändert.')}
+async function confirmTransferImport(){
+ if(!transferPreview||isArticleImportLocked())return notify('Import während einer begonnenen Veranstaltung gesperrt.');
+ if(transferPreview.base!==dataFingerprint())return notify('Der Datenbestand hat sich geändert. Bitte Import erneut öffnen.');
+ const plan=mergeTransferPackage(transferPreview.pkg,choicesFromDialog());if(plan.errors.length)return refreshImportPlan();
+ if(!plan.counts.added&&!plan.counts.updated&&!plan.settingsChanged)return;
+ let incoming;try{incoming=normalizeState(plan.next);validateImportedRecords(incoming)}catch(err){return notify('Importprüfung fehlgeschlagen: '+err.message)}
+ await proceedImport(incoming,transferPreview.base,'Import erfolgreich: '+plan.counts.added+' neu, '+plan.counts.updated+' aktualisiert, '+plan.counts.skipped+' unverändert.');
+}
 // A reset is an atomic rewrite of this version's state, never a deletion of unrelated files or databases.
-function freshState(keepSettings=false){return{version:35,markets:[],items:[],groups:[],events:[],activeDayId:null,lastBackup:null,backupPendingEvent:null,settings:keepSettings?structuredClone(state.settings):defaultSettings(),ui:defaultUI()}}
-function openResetDialog(factory=false){if(isArticleImportLocked())return notify('Löschen während einer begonnenen Veranstaltung gesperrt.');modal(factory?'Werkseinstellungen wiederherstellen':'Alle Geschäftsdaten löschen',`<p class="error-text"><strong>Diese Aktion ist endgültig.</strong> Es werden gelöscht:</p><ul><li>${state.items.length} Artikel (einschließlich Archiv)</li><li>${state.groups.length} Artikelgruppen</li><li>${state.markets.length} Märkte</li><li>${state.events.length} Veranstaltungen mit Verkaufsdaten</li></ul><p>${factory?'Alle persönlichen Einstellungen werden auf Standardwerte zurückgesetzt.':'Deine persönlichen Einstellungen und das Farbschema bleiben erhalten.'} Heruntergeladene Sicherungsdateien bleiben unberührt.</p><button class="secondary wide" onclick="exportJSON()">Vorher Sicherung erstellen</button><label for="resetWord">Gib LÖSCHEN ein, um fortzufahren.</label><input id="resetWord" autocomplete="off" autocapitalize="characters" oninput="validateResetWord()" placeholder="LÖSCHEN">`,()=>executeReset(factory),'Endgültig löschen');$('modalSave').disabled=true;$('modalSave').classList.add('danger')}
-function validateResetWord(){$('modalSave').disabled=$('resetWord').value.trim().toUpperCase()!=='LÖSCHEN'}
-async function executeReset(factory){if(isArticleImportLocked())return notify('Löschen während einer begonnenen Veranstaltung gesperrt.');if($('resetWord').value.trim().toUpperCase()!=='LÖSCHEN')return;const before=state;$('modalSave').disabled=true;state=freshState(!factory);try{await persist()}catch(err){state=before;render();notify('Löschen fehlgeschlagen: '+err.message);$('modalSave').disabled=false;return}$('modalSave').disabled=false;closeModal();cleanupTransient();$('startDate').value=today();$('endDate').value=today();$('visitFee').value='';$('visitEventName').value='';eventFeedback('');tab('sales');notify(factory?'Werkseinstellungen wiederhergestellt.':'Geschäftsdaten gelöscht. Persönliche Einstellungen bleiben erhalten.')}
+function freshState(keepSettings=false){return{version:35,markets:[],items:[],groups:[],events:[],activeDayId:null,lastBackup:null,backupPendingEvent:null,settings:keepSettings?structuredClone(state.settings):defaultSettings(),ui:defaultUI(),setupComplete:keepSettings}}
+function openResetDialog(factory=false){
+ if(isArticleImportLocked())return notify('Löschen während einer begonnenen Veranstaltung gesperrt.');
+ resetIntent={factory,base:dataFingerprint(),decision:null};
+ modal(factory?'Werkseinstellungen wiederherstellen':'Alle Geschäftsdaten löschen',`<p class="error-text"><strong>Diese Aktion ist endgültig.</strong> Es werden gelöscht:</p><ul><li>${state.items.length} Artikel (einschließlich Archiv)</li><li>${state.groups.length} Artikelgruppen</li><li>${state.markets.length} Märkte</li><li>${state.events.length} Veranstaltungen mit Verkaufsdaten</li></ul><p>${factory?'Alle persönlichen Einstellungen werden auf Standardwerte zurückgesetzt.':'Deine persönlichen Einstellungen und das Farbschema bleiben erhalten.'} Heruntergeladene Sicherungsdateien bleiben unberührt.</p><div class="safety-steps"><button type="button" class="secondary wide" onclick="chooseResetBackup(true)">Sicherung erstellen und anschließend löschen</button><button type="button" class="danger-outline wide" onclick="chooseResetBackup(false)">Ohne Sicherung fortfahren</button></div><p id="resetChoice" class="muted tiny" aria-live="polite">Bitte entscheide, ob du eine Sicherung erstellen möchtest.</p><div id="resetConfirm" class="hidden"><label for="resetWord">Gib LÖSCHEN ein, um fortzufahren.</label><input id="resetWord" autocomplete="off" autocapitalize="characters" oninput="validateResetWord()" placeholder="LÖSCHEN"></div>`,()=>executeReset(factory),'Endgültig löschen');
+ $('modalSave').disabled=true;$('modalSave').classList.add('danger');
+}
+function validateResetWord(){$('modalSave').disabled=!resetIntent?.decision||$('resetWord').value.trim().toUpperCase()!=='LÖSCHEN'}
+async function chooseResetBackup(want){
+ const r=resetIntent;if(!r||isArticleImportLocked()||dataFingerprint()!==r.base||writeInProgress)return;
+ if(want){try{const stamp=new Date().toISOString();download('verkaufszaehler-pwa-test-vor-loeschung-'+stamp.replace(/[:.]/g,'-')+'.json',JSON.stringify({...state,lastBackup:stamp,backupPendingEvent:null},null,2),'application/json');r.decision='backup';$('resetChoice').textContent='Download gestartet. Prüfe, ob die Sicherungsdatei gespeichert wurde.'}catch(err){r.decision=null;$('resetChoice').textContent='Sicherung fehlgeschlagen: '+err.message;return}}
+ else{r.decision='skip';$('resetChoice').textContent='Du hast dich ausdrücklich gegen eine Sicherung entschieden.'}
+ $('resetWord').value='';$('resetConfirm').classList.remove('hidden');validateResetWord();
+}
+async function executeReset(factory){
+ if(isArticleImportLocked())return notify('Löschen während einer begonnenen Veranstaltung gesperrt.');
+ const r=resetIntent;if(!r||r.factory!==factory||!r.decision||writeInProgress||$('resetWord').value.trim().toUpperCase()!=='LÖSCHEN')return;
+ if(dataFingerprint()!==r.base)return notify('Datenbestand geändert. Bitte Löschvorgang neu öffnen.');
+ const next=freshState(!factory);writeInProgress=true;$('modalSave').disabled=true;$('modalCancel').disabled=true;
+ try{await writeCheckedState(next,r.base);state=next;$('modalCancel').disabled=false;closeModal();cleanupTransient();$('startDate').value=today();$('endDate').value=today();$('visitFee').value='';$('visitEventName').value='';eventFeedback('');renderSetup();tab('sales');notify(factory?'Werkseinstellungen wiederhergestellt.':'Geschäftsdaten gelöscht. Persönliche Einstellungen bleiben erhalten.')}
+ catch(err){notify('Löschen fehlgeschlagen: '+err.message)}
+ finally{writeInProgress=false;$('modalCancel').disabled=false;validateResetWord()}
+}
 
-async function init(){try{db=await openDB();const saved=await readDB();if(saved)state=normalizeState(saved);$('storageBadge').textContent='Lokal gespeichert'}catch(err){$('storageBadge').textContent='Speicherung nicht verfügbar';notify('Der Browser kann keine Daten speichern. Prüfe, ob lokale Speicherung erlaubt ist. Details: '+err.message)}$('startDate').value=today();$('endDate').value=today();render()}init();
+async function init(){
+ try{db=await openDB();const saved=await readDB();if(saved){state=normalizeState(saved);if(state.setupComplete!==false||hasExistingData(state))state.setupComplete=true}$('storageBadge').textContent='Lokal gespeichert'}
+ catch(err){$('storageBadge').textContent='Speicherung nicht verfügbar';notify('Der Browser kann keine Daten speichern. Prüfe, ob lokale Speicherung erlaubt ist. Details: '+err.message)}
+ $('modal').oncancel=e=>{if(writeInProgress){e.preventDefault();return}clearSafetyGate()};
+ $('modal').onclose=()=>{if(!$('modal').open)clearSafetyGate()};
+ $('startDate').value=today();$('endDate').value=today();renderSetup();render();
+}
+
+// V0.4: common import, onboarding and external backup verification.
+// The sales schema and database stay compatible with V0.3. setupComplete is an optional UI flag.
+let safetyGate=null,resetIntent=null,writeInProgress=false;
+function canonical(value){return JSON.stringify(value,(_key,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v)}
+function equalData(a,b){return canonical(a)===canonical(b)}
+function hasExistingData(s=state){return ['items','groups','markets','events'].some(k=>s[k].length>0)||!equalData(s.settings,defaultSettings())}
+function dataFingerprint(s=state){return canonical([s.items,s.groups,s.markets,s.events,s.settings,s.activeDayId||null,s.setupComplete!==false])}
+function importDiff(next,before=state){
+ const rows=[],summary={added:0,updated:0,unchanged:0,removed:0};
+ for(const k of ['items','groups','markets','events']){
+  const old=new Map(before[k].map(x=>[x.id,x])),nextIds=new Set(next[k].map(x=>x.id));
+  for(const n of next[k]){const o=old.get(n.id),action=!o?'added':equalData(n,o)?'unchanged':'updated';summary[action]++;if(action!=='unchanged')rows.push({kind:k,action,old:o,next:n})}
+  for(const o of before[k])if(!nextIds.has(o.id)){summary.removed++;rows.push({kind:k,action:'removed',old:o})}
+ }
+ const reordered=['items','groups'].filter(k=>{const old=before[k].map(x=>x.id),set=new Set(old),incoming=next[k].map(x=>x.id).filter(v=>set.has(v));return incoming.length===old.length&&!equalData(incoming,old)});
+ const settingsChanged=!equalData(before.settings,next.settings);
+ return{rows,summary,reordered,settingsChanged,destructive:summary.updated>0||summary.removed>0||reordered.length>0||settingsChanged};
+}
+function backupRequired(next,full=false,before=state){return hasExistingData(before)&&(full||importDiff(next,before).destructive)}
+function changeLabel(k,x,context){
+ if(!x)return '';
+ if(k==='items')return [x.code,x.name,fmt(x.price),context.groups.find(g=>g.id===x.groupId)?.name||'Ohne Gruppe',x.archived?'Archiviert':'Aktiv'].filter(Boolean).join(' · ');
+ if(k==='markets')return x.name+' · '+fmt(x.fee)+(x.archived?' · Archiviert':'');
+ if(k==='events')return (x.eventName||x.marketName)+' · '+x.marketName+' · '+x.start+' – '+x.end+' · '+(x.status==='closed'?'Abgeschlossen':'Offen')+' · '+qty(x)+' Stück · '+fmt(total(x))+' · Standgebühr '+fmt(x.fee);
+ return x.name;
+}
+function importDetails(next,before=state){
+ const d=importDiff(next,before),labels={added:'Neu',updated:'Geändert',removed:'Entfernt'},names={items:'Artikel',groups:'Gruppen',markets:'Märkte',events:'Veranstaltungen'};
+ let html=d.rows.map(r=>'<div class="rowline"><strong>'+labels[r.action]+' · '+names[r.kind]+'</strong><div class="tiny">'+(r.old?esc(changeLabel(r.kind,r.old,before)):'')+(r.old&&r.next?' → ':'')+(r.next?esc(changeLabel(r.kind,r.next,next)):'')+'</div></div>').join('');
+ if(d.reordered.length)html+='<p>Reihenfolge wird geändert: '+esc(d.reordered.map(k=>names[k]).join(', '))+'</p>';
+ if(d.settingsChanged)html+='<p>Persönliche Einstellungen werden geändert.</p>';
+ return html?'<details class="import-change-details"><summary>Änderungsdetails ansehen</summary><div class="import-error-list">'+html+'</div></details>':'<p class="muted tiny">Keine Änderungen am vorhandenen Datenbestand.</p>';
+}
+function backupNotice(next,full=false){return backupRequired(next,full)?'<p class="banner tiny"><strong>Sicherheitskopie erforderlich.</strong> Vor dem Import wird die gespeicherte Sicherung überprüft.</p>':'<p class="muted tiny">Keine verpflichtende Sicherheitskopie nötig.</p>'}
+function renderSetup(){
+ const needed=state.setupComplete===false;
+ document.body.classList.toggle('setup-active',needed);$('setupScreen').classList.toggle('hidden',!needed);
+ if(needed)$('setupImportOptions').classList.add('hidden');
+}
+function showSetupImports(){$('setupImportOptions').classList.remove('hidden')}
+async function beginEmptySetup(){
+ if(state.setupComplete!==false||writeInProgress)return;
+ const next=structuredClone(state);next.setupComplete=true;
+ const base=dataFingerprint();
+ $('setupNew').disabled=true;writeInProgress=true;
+ try{await writeCheckedState(next,base);state=next;renderSetup();tab('sales')}
+ catch(err){notify('Einrichtung konnte nicht gespeichert werden: '+err.message)}
+ finally{writeInProgress=false;$('setupNew').disabled=false}
+}
+// Read and compare in the same IndexedDB transaction as the write. Never overwrite another window's newer business data.
+function writeCheckedState(next,base){
+ return new Promise((resolve,reject)=>{
+  if(!db)return reject(Error('Datenbank nicht verfügbar.'));
+  if(dataFingerprint()!==base)return reject(Error('Datenbestand geändert. Bitte Vorgang erneut beginnen.'));
+  const t=db.transaction('data','readwrite'),store=t.objectStore('data'),r=store.get(KEY);
+  let rejected=false;const fail=err=>{if(rejected)return;rejected=true;try{t.abort()}catch{}reject(err)};
+  r.onerror=()=>fail(r.error||Error('Daten konnten nicht gelesen werden.'));
+  r.onsuccess=()=>{try{
+   if(dataFingerprint()!==base)throw Error('Datenbestand geändert. Bitte Vorgang erneut beginnen.');
+   if(r.result){const disk=normalizeState(structuredClone(r.result));if(disk.setupComplete!==false||hasExistingData(disk))disk.setupComplete=true;if(dataFingerprint(disk)!==base)throw Error('Daten wurden in einem anderen Fenster geändert. Bitte App neu laden und den Vorgang wiederholen.')}
+   else if(hasExistingData())throw Error('Vorhandene Daten konnten nicht im Speicher bestätigt werden. Bitte sichern und die App neu laden.');
+   store.put(next,KEY);
+  }catch(err){fail(err)}};
+  t.oncomplete=()=>{if(!rejected)resolve()};t.onerror=()=>fail(t.error||Error('Speichern fehlgeschlagen.'));t.onabort=()=>fail(t.error||Error('Speichern abgebrochen.'));
+ });
+}
+function clearSafetyGate(){safetyGate=null;resetIntent=null}
+function chooseBackupFile(){$('safetyFile').click()}
+function downloadSafetyBackup(){
+ const g=safetyGate;if(!g||writeInProgress)return;
+ if(isArticleImportLocked()||dataFingerprint()!==g.base)return notify('Datenbestand geändert. Bitte den Import neu beginnen.');
+ // Use a unique time-stamped export. Verify this exact JSON payload on re-selection.
+ g.verified=false;g.verifyToken=(g.verifyToken||0)+1;g.payload=null;g.timestamp=new Date().toISOString();
+ $('modalSave').disabled=true;$('safetyPick').disabled=true;
+ try{
+  const snapshot={...structuredClone(state),lastBackup:g.timestamp,backupPendingEvent:null};
+  const payload=JSON.stringify(snapshot,null,2);
+  const filename='verkaufszaehler-pwa-test-sicherheit-'+g.timestamp.replace(/[:.]/g,'-')+'.json';
+  download(filename,payload,'application/json');
+  g.payload=payload;$('safetyPick').disabled=false;$('safetyStatus').textContent='Wähle die gerade heruntergeladene Datei aus: '+filename;
+ }catch(err){$('safetyStatus').textContent='Sicherung konnte nicht exportiert werden: '+err.message}
+}
+async function verifySafetyBackup(event){
+ const f=event.target.files?.[0];event.target.value='';const g=safetyGate;
+ if(!f||!g||!g.payload||writeInProgress)return;
+ g.verified=false;$('modalSave').disabled=true;const expected=g.payload,token=g.verifyToken=(g.verifyToken||0)+1;
+ try{
+  if(f.size>g.payload.length*4+65536)throw Error('Die ausgewählte Datei ist größer als die gerade erstellte Sicherung.');
+  const txt=await f.text();
+  if(safetyGate!==g||g.payload!==expected||g.verifyToken!==token||!$('modal').open)return;
+  if(txt.length>expected.length*2+65536)throw Error('Sicherungsdatei ist zu groß.');
+  const raw=JSON.parse(txt.replace(/^\uFEFF/,''));
+  if(!equalData(raw,JSON.parse(expected)))throw Error('Die Datei stimmt nicht mit der gerade erstellten Sicherung überein.');
+  if(dataFingerprint()!==g.base||isArticleImportLocked())throw Error('Der Datenbestand hat sich geändert. Bitte Import neu beginnen.');
+  g.verified=true;$('safetyStatus').textContent='Sicherheitskopie erfolgreich überprüft. Du kannst den Import bestätigen.';$('modalSave').disabled=false;
+ }catch(err){if(safetyGate===g&&g.payload===expected&&g.verifyToken===token)$('safetyStatus').textContent='Überprüfung fehlgeschlagen: '+(err instanceof SyntaxError?'Keine gültige JSON-Datei.':err.message)}
+}
+function openSafetyGate(next,base,message){
+ safetyGate={next:structuredClone(next),base,message,payload:null,timestamp:null,verified:false};
+ modal('Sicherheitskopie erforderlich',`<p>Der Import ersetzt vorhandene Daten. Erstelle zuerst eine vollständige Sicherheitskopie und wähle anschließend genau diese Datei aus.</p><div class="safety-steps"><button type="button" class="wide" onclick="downloadSafetyBackup()">1. Sicherheitskopie herunterladen</button><button type="button" class="secondary wide" id="safetyPick" disabled onclick="chooseBackupFile()">2. Gespeicherte Sicherung überprüfen</button><input id="safetyFile" class="hidden" type="file" accept=".json,application/json" onchange="verifySafetyBackup(event)"></div><p id="safetyStatus" class="muted tiny" aria-live="polite">Noch keine Sicherheitskopie überprüft.</p><p class="error-text tiny">Die vorhandenen Daten werden erst mit „Import endgültig bestätigen“ ersetzt.</p>`,confirmSafetyGate,'Import endgültig bestätigen');
+ $('modalSave').disabled=true;
+}
+async function confirmSafetyGate(){
+ const g=safetyGate;if(!g||!g.verified||!g.payload||writeInProgress)return;
+ if(isArticleImportLocked()||dataFingerprint()!==g.base)return notify('Datenbestand geändert. Bitte Import neu beginnen.');
+ const next=structuredClone(g.next);next.lastBackup=g.timestamp;next.backupPendingEvent=null;
+ await applyImport(next,g.base,g.message);
+}
+async function applyImport(next,base,message){
+ if(writeInProgress)return;
+ if(isArticleImportLocked()||dataFingerprint()!==base)return notify('Der Datenbestand hat sich geändert oder eine Veranstaltung läuft. Bitte Import neu beginnen.');
+ const onboarding=state.setupComplete===false;
+ next=structuredClone(next);next.setupComplete=true;
+ writeInProgress=true;$('modalSave').disabled=true;$('modalCancel').disabled=true;
+ try{await writeCheckedState(next,base);state=next;$('modalCancel').disabled=false;closeModal();cleanupTransient();renderSetup();if(onboarding)tab('sales');else render();notify(message)}
+ catch(err){notify('Import fehlgeschlagen: '+err.message)}
+ finally{writeInProgress=false;$('modalSave').disabled=false;$('modalCancel').disabled=false}
+}
+async function proceedImport(next,base,message,full=false){
+ if(writeInProgress||isArticleImportLocked()||dataFingerprint()!==base)return notify('Datenbestand geändert oder Import gesperrt. Bitte Import erneut öffnen.');
+ if(backupRequired(next,full))return openSafetyGate(next,base,message);
+ await applyImport(next,base,message);
+}
+function fullPreview(incoming,discrepancies){
+ const d=importDiff(incoming);const base=dataFingerprint();
+ modal('Importvorschau – vollständige Sicherung',`<p>Alle vorhandenen Inhalte und Einstellungen werden durch diese Sicherung ersetzt.</p><div class="import-stats"><div><span>Artikel</span><strong>${incoming.items.length}</strong></div><div><span>Gruppen</span><strong>${incoming.groups.length}</strong></div><div><span>Märkte</span><strong>${incoming.markets.length}</strong></div><div><span>Veranstaltungen</span><strong>${incoming.events.length}</strong></div></div><p class="tiny">${d.summary.added} neu · ${d.summary.updated} geändert · ${d.summary.unchanged} unverändert · ${d.summary.removed} entfernt</p>${discrepancies?'<p class="banner tiny">'+discrepancies+' ältere Veranstaltungen können wegen unterschiedlicher Einzelpreise abweichende Umsätze enthalten.</p>':''}${importDetails(incoming)}${backupNotice(incoming,true)}`,()=>proceedImport(incoming,base,'Sicherung erfolgreich wiederhergestellt.',true),backupRequired(incoming,true)?'Weiter zur Sicherheitskopie':'Import bestätigen');
+}
+function articleCandidate(plan,order){
+ const n=order==='csv'?applyCatalogOrder(plan):{items:plan.items,groups:plan.groups};
+ return {...structuredClone(state),items:structuredClone(n.items),groups:structuredClone(n.groups)};
+}
+function refreshArticlePreview(plan){
+ const next=articleCandidate(plan,$('catalogOrder').value);
+ $('articleChangeDetails').innerHTML=importDetails(next)+backupNotice(next);
+ $('modalSave').textContent=backupRequired(next)?'Weiter zur Sicherheitskopie':'Import bestätigen';
+}
+
+function validateImportedRecords(x){
+ const dateOK=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+'T00:00:00Z'))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
+ for(const e of x.events){if(!safeTransferId(e.marketId))throw Error('Ungültige Marktkennung bei „'+e.marketName+'“.');
+ if(!dateOK(e.start)||!dateOK(e.end)||e.start>e.end)throw Error('Ungültiger Veranstaltungszeitraum bei „'+e.marketName+'“.');
+ const seen=new Set();for(const d of e.days){if(!dateOK(d.date)||d.date<e.start||d.date>e.end||seen.has(d.date))throw Error('Ungültiger oder doppelter Verkaufstag bei „'+e.marketName+'“.');seen.add(d.date);
+ for(const [iid,v] of Object.entries(d.entries)){if(!safeTransferId(iid)||(v.name!=null&&typeof v.name!=='string')||!Number.isSafeInteger(v.qty*v.price))throw Error('Ungültiger Verkaufsdatensatz am '+d.date+'.');}
+ if(!Number.isSafeInteger(sum(d)))throw Error('Tagesumsatz außerhalb des gültigen Wertebereichs.');}
+ if(!Number.isSafeInteger(total(e)))throw Error('Veranstaltungsumsatz außerhalb des gültigen Wertebereichs.');}
+}
+init();
 </script><script src="./pwa.js"></script></body></html>

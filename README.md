@@ -1,5 +1,8 @@
-# Verkaufszähler – PWA V0.3 (Entwicklungsstand)
+# Verkaufszähler – PWA V0.4 (Entwicklungsstand)
 
-Funktionsstand der HTML V3.5.3 und PWA V0.2.1.
-Neu in V0.3: Marktstand-Symbole, Favicon, Test-Service-Worker, Offline-Cache und
-einmalige Offline-Bestätigung. Keine Änderung der Verkaufsfunktionen oder Datenbank.
+V0.3: Installation auf Linux und Android, Offline-Betrieb und Wachhalten des
+Bildschirms in 63 manuellen Prüfpunkten erfolgreich geprüft.
+V0.4: Ersteinrichtung, Importvorschau und zusätzliche Importsicherheit.
+Die Verkaufsfunktionen und das Datenformat (version: 35) bleiben unverändert.
+Eine optionale Markierung der abgeschlossenen Ersteinrichtung wird ergänzt.
+Vorhandene V0.3-Daten werden ohne Datenmigration weiterverwendet.

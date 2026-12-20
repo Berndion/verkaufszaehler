@@ -1,7 +1,7 @@
 'use strict';
-// V0.3. Only this test scope and this version's program files are cached.
+// V0.4. Only this test scope and this version's program files are cached.
 // Never read IndexedDB or store user-created backup / report files here.
-const RELEASE='0.3';
+const RELEASE='0.4';
 const SCOPE=new URL(self.registration.scope);
 const PREFIX='verkaufszaehler-pwa-test-shell:'+encodeURIComponent(SCOPE.pathname)+':';
 const CACHE=PREFIX+RELEASE;

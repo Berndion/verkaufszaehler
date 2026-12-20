@@ -1,6 +1,6 @@
 'use strict';
 (()=>{
- const RELEASE='0.3';
+ const RELEASE='0.4';
  const status=document.getElementById('offlineStatus');
  const banner=document.getElementById('offlineNotice');
  const dismiss=document.getElementById('offlineDismiss');
