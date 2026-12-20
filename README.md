@@ -1,5 +1,5 @@
-# verkaufszaehler
-Offline-Verkaufszähler für Märkte und Veranstaltungen
+# Verkaufszähler – PWA V0.3 (Entwicklungsstand)
 
-Ich versuche mich daran eine Verkaufszähler PWA für den privaten Gebrauch meiner Familie zu erstellen.
-Eine funktionelle HTML Datei existiert bereits.
+Funktionsstand der HTML V3.5.3 und PWA V0.2.1.
+Neu in V0.3: Marktstand-Symbole, Favicon, Test-Service-Worker, Offline-Cache und
+einmalige Offline-Bestätigung. Keine Änderung der Verkaufsfunktionen oder Datenbank.
